@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>عيد ميلاد سعيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2024;
+    --muted:#8a7b81;
+    --rose:#c6545f;
+    --cream:#fdf7f4;
+    --line:rgba(198,84,95,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 85% 0%, #fbe9e6 0%, rgba(251,233,230,0) 55%),
+      radial-gradient(110% 70% at 10% 8%, #fdf1dd 0%, rgba(253,241,221,0) 60%),
+      var(--cream);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:26px 16px 40px;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+
+  /* قلوب وبالونات */
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .balloon{
+    position:absolute;bottom:-140px;width:44px;height:54px;border-radius:50% 50% 48% 48%;
+    opacity:.5;animation:rise linear infinite;
+  }
+  .balloon::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:50px;
+    background:linear-gradient(to bottom, rgba(140,120,120,.4), rgba(140,120,120,0));
+  }
+  .balloon.b1{right:7%;background:radial-gradient(circle at 32% 28%, #fff6f2, #f3cdc6 65%, #e7b7ae);animation-duration:23s;animation-delay:-6s}
+  .balloon.b2{right:76%;background:radial-gradient(circle at 32% 28%, #fffaf0, #f6e3bf 65%, #ecd0a4);animation-duration:28s;animation-delay:-14s;transform:scale(.85)}
+  .balloon.b3{right:44%;background:radial-gradient(circle at 32% 28%, #fff7f7, #f7d5da 65%, #eec2c9);animation-duration:32s;animation-delay:-20s;transform:scale(.7)}
+  .heart{
+    position:absolute;bottom:-40px;width:10px;height:10px;background:#e9b7b9;opacity:.45;
+    transform:rotate(45deg);animation:rise linear infinite;
+  }
+  .heart::before,.heart::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:inherit}
+  .heart::before{right:-5px}
+  .heart::after{top:-5px}
+  .heart.h1{right:20%;animation-duration:20s;animation-delay:-4s}
+  .heart.h2{right:62%;animation-duration:25s;animation-delay:-11s;transform:rotate(45deg) scale(.8)}
+  .heart.h3{right:88%;animation-duration:30s;animation-delay:-17s;transform:rotate(45deg) scale(.65)}
+  .heart.h4{right:12%;animation-duration:27s;animation-delay:-23s;transform:rotate(45deg) scale(.75)}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(-125vh) rotate(12deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .balloon,.heart{animation:none;opacity:.3}
+  }
+
+  .card{
+    position:relative;z-index:1;
+    width:100%;max-width:430px;
+    background:rgba(255,255,255,.84);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(200,170,170,.35);
+    border-radius:24px;
+    padding:38px 26px 34px;
+    box-shadow:0 18px 50px -24px rgba(120,80,80,.45);
+    text-align:center;
+  }
+
+  .kicker{
+    font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.9;
+  }
+  h1{
+    font-size:clamp(30px,8.6vw,40px);line-height:1.35;margin:0 0 8px;font-weight:700;
+  }
+  .sub{font-size:17px;line-height:1.9;color:#5c4a50;margin:0 0 14px}
+  .age{
+    font-size:clamp(58px,17vw,76px);line-height:1.15;color:var(--rose);
+    font-weight:700;margin:2px 0 6px;
+  }
+
+  .space{height:18px}          /* مساحة فاضية للصور بعدين */
+  .space-lg{height:34px}
+
+  section.block{padding:26px 0 6px;border-top:1px solid var(--line);margin-top:18px}
+  section.block:first-of-type{border-top:0;margin-top:0;padding-top:8px}
+  h2{font-size:23px;line-height:1.5;margin:0 0 6px;font-weight:700}
+  .small{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.9}
+  p.body{
+    font-size:17.5px;line-height:2.05;margin:0 0 14px;color:#3a2e33;
+  }
+  .steps{margin:6px 0 0;padding:0;list-style:none}
+  .steps li{
+    font-size:17px;line-height:2;margin:0 0 12px;color:#3a2e33;
+    background:rgba(253,244,241,.75);
+    border:1px solid rgba(198,84,95,.12);
+    border-radius:14px;
+    padding:12px 16px;
+  }
+  .sign{font-size:15px;color:var(--muted);margin:18px 0 0}
+
+  form{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  input[type=password]{
+    width:100%;padding:15px 16px;font-size:19px;text-align:center;letter-spacing:.28em;
+    border-radius:12px;border:1px solid rgba(190,150,155,.6);background:#fffdfc;color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    outline:none;direction:ltr;
+  }
+  input[type=password]:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,84,95,.14)}
+  button{
+    width:100%;padding:15px 16px;border:0;border-radius:12px;cursor:pointer;
+    background:#3b2f33;color:#fff;font-size:17px;font-family:inherit;
+  }
+  button:active{transform:translateY(1px)}
+  .err{min-height:22px;font-size:14px;color:#a24a52;margin:10px 0 0;line-height:1.8}
+  .hidden{display:none}
+  .reveal{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  footer{margin-top:24px;font-size:12px;color:#b4a4a8}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <span class="balloon b1"></span>
+  <span class="balloon b2"></span>
+  <span class="balloon b3"></span>
+  <span class="heart h1"></span>
+  <span class="heart h2"></span>
+  <span class="heart h3"></span>
+  <span class="heart h4"></span>
+</div>
+
+<main class="card">
+
+  <section id="lock">
+    <p class="kicker">حاجة صغيرة ليكي</p>
+    <h1>ادخلي الباسورد</h1>
+    <form id="gate" autocomplete="off">
+      <input id="pw" type="password" inputmode="numeric" placeholder="••••" aria-label="الباسورد" autofocus>
+      <button type="submit">افتحي</button>
+    </form>
+    <p class="err" id="err" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="wish" class="hidden">
+    <section class="block">
+      <h1>عيد ميلاد سعيد</h1>
+      <p class="sub">يوم مميز لشخص مميز</p>
+      <div class="age">٢١</div>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="block">
+      <h2>اتمنى أمنية</h2>
+      <p class="small">اقفلي عينيك واطلبي أمنية</p>
+      <p class="body">لو ربنا كتبلي أمنية واحدة، هتكون سعادتك، وإن حبنا يكبر كل يوم، وإن يبقى لنا مستقبل حلو مع بعض. انتي من أحلى النعم اللي في حياتي. 💗</p>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="block">
+      <h2>رسالة من القلب</h2>
+      <p class="small">رسالة صغيرة ليكي</p>
+      <p class="body">مش دايماً بلاقي الكلام اللي يوصف قد إيه انتي مهمة عندي، بس عايزك تعرفي إنك غالية جداً، وأنا ممتن إنك في حياتي. انتي بتنوّري أيامي، وبدعي إن الحياة تجيبلك الفرح دايماً. مش قادر أستنى أشاركك ذكريات أحلى وأحلى. بحبك، ومحظوظ إنك معايا. 💗</p>
+    </section>
+
+    <div class="space"></div>
+
+    <section class="block">
+      <h2>خطتنا الخاصة ليكي</h2>
+      <ul class="steps">
+        <li>الخطوة الأولى: تلبسي لبس كلاسيك. 👔👞</li>
+        <li>الخطوة التانية: نتقابل الساعة ٧:٣٠. 🤍👑</li>
+        <li>الخطوة التالتة: نتقابل في زمالك ووكوي، والتأخير ممنوع تماماً! 👑🤍</li>
+        <li>الخطوة الرابعة: نمشي للمكان اللي فيه المفاجأة! 💗👑</li>
+      </ul>
+    </section>
+
+    <div class="space-lg"></div>
+  </section>
+
+</main>
+
+<script>
+  var PASSWORD = "1012";
+
+  var lock = document.getElementById('lock');
+  var wish = document.getElementById('wish');
+  var form = document.getElementById('gate');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+
+  // يقبل الأرقام العربية والإنجليزية
+  function normalize(value){
+    return value
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\s+/g, '');
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (normalize(pw.value) === normalize(PASSWORD)) {
+      lock.classList.add('hidden');
+      wish.classList.remove('hidden');
+      wish.classList.add('reveal');
+      err.textContent = '';
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      err.textContent = "مش دي بالظبط. جربي تاني.";
+      pw.value = '';
+      pw.focus();
+    }
+  });
+</script>
+</body>
+</html>
