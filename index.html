@@ -141,6 +141,19 @@
   .emo{white-space:nowrap;unicode-bidi:isolate}
   p.body, .steps li{text-wrap:pretty}
   footer{margin-top:24px;font-size:12px;color:#b4a4a8}
+
+  /* unlock celebration */
+  .burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+  .burst .heart,.burst .balloon{
+    animation-name:burstrise;animation-iteration-count:1;animation-fill-mode:both;
+    animation-timing-function:cubic-bezier(.2,.6,.3,1);opacity:0;will-change:transform,opacity;
+  }
+  @keyframes burstrise{
+    0%{opacity:0;transform:translate3d(0,0,0) var(--b) rotate(0deg)}
+    12%{opacity:.8}
+    75%{opacity:.7}
+    100%{opacity:0;transform:translate3d(var(--dx),-125vh,0) var(--b) rotate(var(--r))}
+  }
 </style>
 </head>
 <body>
@@ -224,6 +237,28 @@
     for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
     return a;
   }
+  function burst(){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.createElement('div');
+    box.className = 'burst';
+    box.setAttribute('aria-hidden', 'true');
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+    function add(cls, base, dur, delay, scale){
+      var el = document.createElement('span');
+      el.className = cls;
+      el.style.right = rnd(2, 94).toFixed(1) + '%';
+      el.style.animationDuration = dur.toFixed(2) + 's';
+      el.style.animationDelay = delay.toFixed(2) + 's';
+      el.style.setProperty('--b', base + ' scale(' + scale.toFixed(2) + ')');
+      el.style.setProperty('--dx', rnd(-40, 40).toFixed(0) + 'px');
+      el.style.setProperty('--r', rnd(-14, 14).toFixed(0) + 'deg');
+      box.appendChild(el);
+    }
+    for (var i = 0; i < 26; i++) add('heart', 'rotate(45deg)', rnd(4, 5.6), rnd(0, 1.4), rnd(.8, 1.7));
+    for (var j = 0; j < 5; j++) add('balloon b' + (1 + j % 3), 'rotate(0deg)', rnd(4.6, 6), rnd(0, 1.2), rnd(.8, 1.15));
+    document.body.appendChild(box);
+    setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 8000);
+  }
   function normalize(v){
     return v
       .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); })
@@ -269,6 +304,7 @@
         wish.classList.add('reveal');
         pw.value = '';
         window.scrollTo({top:0, behavior:'smooth'});
+        setTimeout(burst, 0);
       })
       .catch(function(){
         err.textContent = "That's not quite it. Try again.";
